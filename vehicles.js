@@ -133,12 +133,12 @@ function setCar(a,id,independent=false){
  }
  Object.assign(a,getModel(id,independent));a.modelId=id;a.g.add(a.root)
 }
-function paintCar(hex){
- const color=hex||lineup[kind][8],style=coats[kind]
- if(!kind)me.paint.color.set(color)
- else{me.paint.userData.finish.set(color);me.paint.userData.change.value=hex?1:0}
- me.paint.clearcoat=[.84,.23,1][style]
- me.paint.clearcoatRoughness=[.115,.61,.19][style]
- me.paint.roughness=(kind?[.82,1,.65]:[.21,.64,.27])[style]
- me.paint.metalness=[kind?.68:.45,.22,.92][style]
+function paintCar(hex,car=me,id=kind,style=coats[id]){
+ const color=hex||lineup[id][8]
+ if(!id)car.paint.color.set(color)
+ else{car.paint.userData.finish.set(color);car.paint.userData.change.value=hex?1:0}
+ car.paint.clearcoat=[.84,.23,1][style]
+ car.paint.clearcoatRoughness=[.115,.61,.19][style]
+ car.paint.roughness=(id?[.82,1,.65]:[.21,.64,.27])[style]
+ car.paint.metalness=[id?.68:.45,.22,.92][style]
 }

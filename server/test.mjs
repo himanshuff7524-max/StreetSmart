@@ -14,7 +14,7 @@ const client=()=>{
  }
 }
 const a=client(),b=client(),c=client()
-const user={name:'DriverOne',proof:'e'.repeat(64),save:{money:1200,levels:[2],parts:{tires:[1]},champ:3}}
+const user={name:'DriverOne',proof:'e'.repeat(64),save:{paint:["#c22995"],coats:[2],money:1200,levels:[2],parts:{tires:[1]},champ:3}}
 await a('signup',user);await b('signup',{name:'DriverTwo',proof:'f'.repeat(64)})
 await c('signup',user,409)
 await c('login',{...user,proof:'d'.repeat(64)},401)
@@ -27,7 +27,7 @@ await a('avatar',{revision:1,avatar:'data:image/jpeg;base64,/9j/AA=='})
 let room=await a('create',{cfg:{capacity:2,track:1,size:2,laps:2}})
 const code=room.code
 room=await b('join',{code,car:8})
-assert(room.members[0].avatar);assert.equal(room.members[1].car,8)
+assert.equal(room.members[0].color,"#c22995");assert.equal(room.members[0].coat,2);assert(!room.members[0].colors);assert(room.members[0].avatar);assert.equal(room.members[1].car,8)
 await b('configure',{code,cfg:{}},403);await b('start',{code},403)
 await a('start',{code},400)
 for(const f of [a,b])await f('ready',{code,ready:true})

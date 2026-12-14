@@ -4,10 +4,12 @@ An offline browser racer with an optional multiplayer service for private groups
 
 ## Play
 
+[Play Apex Velocity in your browser](https://apex-velocity.pex-elocity.workers.dev/)
+
 - Open `index.html` for offline racing. Use a browser with hardware acceleration and WebGL 2.
 - To use accounts on a Mac, open **Start Multiplayer.command**. Alternatively, run `node server/local.mjs` with Node.js 24 and open http://127.0.0.1:8787/. The desktop service listens only on this machine. For a second test driver use a separate browser profile.
 - To play with friends elsewhere, use the same deployed Cloudflare game URL. Open **Multiplayer**, choose a driver name and a unique password, and click **Create account**. Choose **Edit photo** to add a lobby picture. Other drivers see your name and picture.
-- **Create room** gives the host a code and a copyable invitation. Choose the track, route size, laps, weather and number of drivers. Friends can use the invite link or enter its eight-character code. Each driver chooses a car and clicks **Ready**. Changes to race settings reset readiness.
+- **Create room** gives the host a code and a copyable invitation. Choose the track, route size, laps, weather and number of drivers. Friends can use the invite link or enter its eight-character code. Each driver chooses a car and clicks **Ready**. Your saved paint and finish appear on the grid, including when two friends choose the same car. Changes to race settings reset readiness.
 - The host starts the race when all players are ready. The first finisher starts a 60-second finishing window. The host can reopen the lobby for a rematch. Press Exit twice to leave a live race.
 
 Use arrows to steer, hold Space for nitro and double-tap it for a road spin. Press Left or Right early in flight to roll. See [the driving guide](README.txt) for the full controls.

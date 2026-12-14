@@ -38,3 +38,5 @@
 #lengthSelect{font-size:12px;padding:8px;margin-top:6px}
 @media(max-width:760px){.paddock{padding:16px}.clubGrid,.roomGrid{grid-template-columns:1fr}#network button,.upload{font-size:11px;padding:10px}.roomStrip,.netActions{flex-wrap:wrap}#roomHint{min-width:100%}.roomGrid{gap:10px}.courseSetup{padding:10px}.routeCard{height:78px}#netRace{font-size:10px;top:38vh}#netPlaces>div{padding:3px 5px}nav{gap:2px}nav button{font-size:10px;padding:9px 4px}}
 @media(max-height:530px){#netRace{top:41vh;font-size:10px}#netPlaces>div{padding:1px 4px}}
+
+.driverRow .chip{display:inline-block;width:15px;height:9px;border-radius:2px;border:1px solid #ffffff60;vertical-align:baseline;margin-right:6px;transform:skewX(-15deg)}

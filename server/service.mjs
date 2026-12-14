@@ -115,7 +115,7 @@ export class Service{
    check(!room.members.some(m=>m.id===id),'Already joined on another tab')
    const a=await this.db.get(key)
    this.leave(id)
-   room.members.push({id,name:a.name,hash,avatar:a.avatar,car:int(data.car,0,19),last:now,ready:false})
+   room.members.push({id,name:a.name,hash,avatar:a.avatar,colors:a.save.paint,coats:a.save.coats,car:int(data.car,0,19),last:now,ready:false})
    this.rooms.set(room.code,room);room.version++
   }
   check(room,'Room closed',404)
@@ -168,7 +168,7 @@ export class Service{
  snapshot(room,id,version,now){
   const full=room.version!==version
   return {code:room.code,owner:room.owner,you:id,phase:room.phase,cfg:room.cfg,start:room.start,now,version:room.version,
-   members:room.members.map(p=>({id:p.id,name:p.name,avatar:full?p.avatar:undefined,car:p.car,ready:p.ready,slot:p.slot,pos:p.pos,end:p.end}))}
+   members:room.members.map(p=>({id:p.id,name:p.name,avatar:full?p.avatar:undefined,car:p.car,color:p.colors[p.car],coat:p.coats[p.car],ready:p.ready,slot:p.slot,pos:p.pos,end:p.end}))}
  }
  leave(id,hash){
   for(const [k,r] of this.rooms){

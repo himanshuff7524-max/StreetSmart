@@ -123,6 +123,10 @@
   list.forEach((p,i)=>{
    const row=element('div',null,'driverRow'+(p.id===room.you?' self':'')),body=element('div')
    body.append(element('b',p.name+(p.id===room.you?' • You':'')),element('small',(room.owner===p.id?'Host  /  ':'')+lineup[p.car][0]))
+   const chip=element('span',null,'chip')
+   chip.style.backgroundColor=p.color||lineup[p.car][8]
+   chip.title=(p.color||'Factory')+' · '+['Gloss','Satin','Metallic'][p.coat]
+   body.lastElementChild.prepend(chip)
    const text=end?(typeof p.end==='number'?'P'+(i+1)+' · '+clock(p.end/1000):'DNF'):p.ready?'READY':'IN GARAGE'
    row.append(portrait(p.name,pictures[p.id]),body,element('em',text,p.ready?'set':''));$('driverList').append(row)
   })
@@ -177,7 +181,7 @@
   let i=1
   for(const m of room.members){
    if(m.id===room.you)continue
-   const a=cars[i++];setCar(a,m.car,true);a.remote=m.id;a.s=0;a.x=m.pos[1];a.aim=m.pos
+   const a=cars[i++];setCar(a,m.car,true);paintCar(m.color,a,m.car,m.coat);a.remote=m.id;a.s=0;a.x=m.pos[1];a.aim=m.pos
   }
   // Six side-by-side grid positions give everyone the same start line.
   for(const a of cars.slice(i)){a.remote=null;a.v=0}
