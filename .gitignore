@@ -1,0 +1,7 @@
+players.sqlite*
+node_modules/
+.wrangler/
+public/
+.env*
+.dev.vars*
+.DS_Store

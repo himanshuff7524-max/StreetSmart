@@ -1,0 +1,34 @@
+APEX VELOCITY — third-party assets
+Three.js r160, MIT license (see LICENSE).
+
+Car Concept, © 2024 Darmstadt Graphics Group GmbH. Model and textures by
+Eric Chadwick, based on Free Concept Car 004 by Unity Fan (CC0).
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Adapted for Strada V12. Transformed, quantized and merged geometry, straightened
+front wheels, baked vertex occlusion, replaced materials and omitted logo maps.
+No endorsement is implied.
+
+Additional sports car meshes and textures by Mint (CC0 1.0)
+https://creativecommons.org/publicdomain/zero/1.0/
+Adapted dimensions, shading, liveries and lighting. Model sources follow.
+https://mint.gg/free-3d-models/blue-sports-car
+https://mint.gg/free-3d-models/gt-race-car
+https://mint.gg/free-3d-models/modern-muscle-car
+https://mint.gg/free-3d-models/orange-drift-car
+https://mint.gg/free-3d-models/track-only-hypercar
+https://mint.gg/free-3d-models/widebody-supercar
+https://mint.gg/free-3d-models/electric-hypercar
+https://mint.gg/free-3d-models/group-b-rally-car
+https://mint.gg/free-3d-models/1960s-italian-sports-car
+https://mint.gg/free-3d-models/1980s-wedge-sports-car
+https://mint.gg/free-3d-models/1990s-supercar
+https://mint.gg/free-3d-models/cyberpunk-sports-car
+https://mint.gg/free-3d-models/jdm-tuner-sports-car
+https://mint.gg/free-3d-models/red-sports-car
+https://mint.gg/free-3d-models/supercar
+https://mint.gg/free-3d-models/yellow-sports-car
+https://mint.gg/free-3d-models/1960s-fastback-coupe
+https://mint.gg/free-3d-models/formula-race-car
+https://mint.gg/free-3d-models/widebody-drift-car

@@ -1,0 +1,40 @@
+#multiplayer{color:#8eeaf1;white-space:nowrap}#multiplayer:before{content:"";display:inline-block;background:currentColor;border-radius:50%;width:6px;height:6px;margin:0 6px 1px 0}
+#syncBadge{position:fixed;bottom:1vh;left:4vw;color:#b4dddb;background:#09151e;border:none;font:700 10px Arial;padding:5px}
+#network{z-index:12;background:radial-gradient(ellipse at 65% 22%,#152f44c7,#030711e8);backdrop-filter:blur(11px)}
+.paddock{width:min(790px,95vw);max-height:94dvh;overflow:auto;touch-action:pan-y;border:1px solid #3b4855;background:linear-gradient(132deg,#182639,#0c131e 68%);box-shadow:0 28px 120px #0009;padding:clamp(15px,3vw,35px);border-top:3px solid #ff692c}
+.netHead,.netActions,.roomStrip,.identity,.driverRow{display:flex;align-items:center;gap:10px}
+.netHead,.netActions{justify-content:space-between}.netHead{margin-bottom:19px}.netHead small,#network .clubGrid small{color:#ff9159}
+#netTitle{font-size:clamp(29px,4vw,46px);margin:4px 0 0}
+#network button,.upload{font-size:12px;padding:12px 16px;margin:0;cursor:pointer}
+#network input,#network select,#lengthSelect,#part{display:block;width:100%;background:#080f19;border:1px solid #35465a;border-radius:3px;color:#e6efff;padding:11px 12px;font:600 14px Arial;user-select:text}
+#network input:focus,#network select:focus{outline:2px solid #50cfe9}
+#network .hot{color:#070d15;background:#ff793c;border-color:#ff793c}
+#network p,#roomHint{line-height:1.5;font-weight:400;color:#c3d0e1}
+#network a{color:#70eeff}#driverAuth{max-width:460px;margin:auto}#network .note{font-size:12px;color:#97abc2}
+.netActions{margin-top:19px;border-top:1px solid #ffffff24;padding-top:16px}#network button:disabled{opacity:.47}
+#netMessage{min-height:18px;margin-top:12px;font-size:13px;color:#ffbc84}#myPicture,#myPicture img{width:58px;height:58px}
+.identity{padding:14px;background:#ffffff08;flex-wrap:wrap}.identity strong{font-size:20px}
+.identity>div:nth-child(2),.driverRow>div:nth-child(2),#seatCount,#roomHint{flex:1;min-width:0;overflow-wrap:anywhere}
+.upload{border:1px solid #577486;color:#9ceef5;letter-spacing:.05em}
+.clubGrid,.roomGrid,.pairs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.clubGrid,.roomGrid{margin-top:16px}.clubGrid>div,.courseSetup{background:#070d1694;padding:18px;border:1px solid #ffffff18}
+#network h3{font-size:22px;letter-spacing:-.04em;margin:7px 0 10px}
+.clubGrid button{width:100%;margin-top:12px!important}#roomCode{letter-spacing:.14em;text-transform:uppercase}
+.roomGrid{grid-template-columns:1.18fr 1fr}.pairs{gap:0 9px}.pairs>div,.roomGrid>div{min-width:0}
+.driverRow{border:1px solid #ffffff10;background:#ffffff06;padding:9px;margin-bottom:6px;line-height:1.5}
+.driverRow.self{border-left:3px solid #ff7136;background:#fb743312}.driverRow small{font-size:10px;letter-spacing:.07em}
+.driverRow em{font:italic 900 11px Arial;color:#91a2b5}.driverRow .set,#readyUp.set{color:#abfc71}
+.driverRow img,.portrait{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;object-fit:cover;background:linear-gradient(135deg,#286d91,#573e88);font:bold italic 17px Arial}
+#myPicture .portrait{width:100%;height:100%}
+.routeCard{position:relative;height:104px;background:repeating-linear-gradient(0deg,#94cfea0b 0 1px,transparent 1px 15px),linear-gradient(110deg,#183448,#112130);overflow:hidden}
+.routeCard svg{position:absolute;right:-9%;height:100%;filter:drop-shadow(0 0 6px #57dfff88)}
+.routeCard>div{position:absolute;bottom:10px;left:12px;text-shadow:0 1px 4px #000}.routeCard b{font:italic 900 18px Arial}.routeCard small{color:#a7f4ff}
+#netRace{position:fixed;top:44vh;left:3vw;pointer-events:none;font:italic 900 13px Arial;text-shadow:1px 2px 4px black}
+#netPlaces>div{padding:5px 10px;background:#0d1626b0;margin:2px 0;border-left:2px solid #46e2fb}
+#netPlaces .mine{color:#ffc37e;border-color:#ff703c}
+#netNotice{background:#0c1825ed;color:#ffbd84;padding:10px;max-width:45vw}#netNotice:empty{display:none}
+#tuning .partBox{background:#07101ac9;padding:9px 12px;margin-top:10px;border-left:2px solid #ff692c}
+#benefit{font-size:12px;color:#acc1d7;margin:8px 0 0}#previewAudio{font-size:10px;padding:7px 10px;float:right}
+#lengthSelect{font-size:12px;padding:8px;margin-top:6px}
+@media(max-width:760px){.paddock{padding:16px}.clubGrid,.roomGrid{grid-template-columns:1fr}#network button,.upload{font-size:11px;padding:10px}.roomStrip,.netActions{flex-wrap:wrap}#roomHint{min-width:100%}.roomGrid{gap:10px}.courseSetup{padding:10px}.routeCard{height:78px}#netRace{font-size:10px;top:38vh}#netPlaces>div{padding:3px 5px}nav{gap:2px}nav button{font-size:10px;padding:9px 4px}}
+@media(max-height:530px){#netRace{top:41vh;font-size:10px}#netPlaces>div{padding:1px 4px}}

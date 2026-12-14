@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Apex Velocity • World Series</title><link rel="stylesheet" href="racing.css"><link rel=stylesheet href=online.css></head>
+<body>
+<main id=menu>
+<header><strong><i>///</i> APEX VELOCITY</strong>
+<nav><button data-tab=0>Quick race</button><button data-tab=1>Championship</button><button data-tab=2>Workshop</button><button id=multiplayer>Multiplayer</button></nav>
+<aside><b id=cash></b><button id=gear aria-label="Options">⚙</button></aside></header>
+<div id=inspect aria-label="Drag to orbit the vehicle"></div>
+<section>
+<small id=class></small><h1 id=model></h1>
+<div class=carselect><button id=prev aria-label="Previous car">‹</button><select id=car aria-label="Car"></select><button id=next aria-label="Next car">›</button></div>
+<label>Paint &amp; finish</label><article class=paint><button data-color="" title="Factory">Stock</button><button data-color="#da1524" style="background:#da1524" aria-label="Crimson"></button><button data-color="#ff9712" style="background:#ff9712" aria-label="Orange"></button><button data-color="#0a70e5" style="background:#0a70e5" aria-label="Blue"></button><button data-color="#e9e9e9" style="background:#e9e9e9" aria-label="White"></button><button data-color="#121319" style="background:#121319" aria-label="Black"></button><button data-color="#14c57b" style="background:#14c57b" aria-label="Jade"></button><button data-color="#b544fc" style="background:#b544fc" aria-label="Violet"></button><input type=color id=paint aria-label="Custom color"></article>
+<article class="finish"><input id=hex aria-label="Custom hex paint" maxlength=7 spellcheck=false><select id=finish aria-label="Surface finish"><option>Gloss</option><option>Satin</option><option>Metallic</option></select></article><div id=stats></div>
+<div id=details>
+<div id=season><small>World Series &nbsp; / &nbsp; <b id=league></b></small><article><button data-r=0>01</button><button data-r=1>02</button><button data-r=2>03</button><button data-r=3>04</button><button data-r=4>05</button><button data-r=5>06</button><button data-r=6>07</button><button data-r=7>08</button><button data-r=8>09</button></article></div>
+<div id=settings>
+<label>Circuit &amp; conditions</label>
+<article><select id=track aria-label="Track"><option>Neon District</option><option>Azure Coast</option><option>Ember Canyon</option><option>Glacier Pass</option><option>Meridian Port</option><option>Windward Valley</option></select><select id=weather aria-label="Weather"><option>Clear</option><option>Rain</option><option>Sunset</option></select></article><select id=lengthSelect aria-label="Circuit length"><option>Standard route</option><option>Long route ×1.5</option><option>Endurance ×2</option></select></div>
+</div>
+<div id=tuning hidden>
+<label>Nitro color</label>
+<select id=effect><option value="#17ddff">Ice blue</option><option value="#ffb120">Solar gold</option><option value="#29ff65">Plasma</option><option value="#ff2239">Crimson</option></select>
+<div class=partBox><button id=previewAudio>▶ Start sound</button><label for=part>Component</label><select id=part><option>Engine</option><option>Tires</option><option>Brakes</option><option>Nitro tank</option></select><div id=benefit></div><button id=upgrade></button></div></div>
+<select hidden id=mode><option>Grid race</option><option>Time attack</option><option>Free ride</option><option>Stunt run</option><option selected>Sprint</option><option>Checkpoint</option></select></section>
+<div id=orbit>↔ &nbsp; Drag to rotate</div>
+<div id=aiControls hidden><small>Opponents only</small><div><button id=aiLeft aria-label="Rivals roll left" title="Left (J)">↶ Left · J</button><button id=aiAuto title="Automatic (K)">Auto</button><button id=aiRight aria-label="Rivals roll right" title="Right (L)">Right · L ↷</button></div></div>
+<footer>
+<div id=events><button data-event=4>Sprint</button><button data-event=0>Grid race</button><button data-event=1>Time attack</button><button data-event=3>Stunt run</button><button data-event=5>Checkpoint</button><button data-event=2>Free ride</button></div>
+<div id=event><div><small id=trackname></small><h2 id=eventname></h2><div id=goal></div></div><button id=quit hidden>Exit race</button><button id=go>Start race ›</button></div></footer>
+</main>
+<div id=options class=overlay hidden><div class=dialog><small>Driver preferences</small><h2>Race settings</h2>
+<label>Handling</label><select id=handling><option>Sport · assisted</option><option selected>Simulation · tire grip</option></select><label><input type=checkbox checked id=assist> Steering assist · F to toggle</label><label><input id=flatRoad type=checkbox> Flat track except Stunt Run</label><label>Opponents</label><select id=difficulty><option>Club</option><option selected>Sport</option><option>Expert</option></select><label>Rendering</label><select id=quality><option>Performance</option><option selected>Balanced</option><option>Ultra · 4× MSAA</option></select>
+<label><input id=manual type=checkbox> Manual throttle</label><button id=sound>Audio on</button>
+<p>A / D or ← → &nbsp; Steer<br>W / ↑ &nbsp; Accelerate in manual mode<br>S / ↓ &nbsp; Brake &nbsp; · &nbsp; H + steer &nbsp; Drift<br>Hold Space &nbsp; Nitro<br>Double-tap Space &nbsp; Drift 360°<br>← / → in air &nbsp; 360° barrel roll<br>Z / X &nbsp; Drift left / right<br>Q / E &nbsp; Your flip left / right<br>T / B &nbsp; Auto flips / straight jumps<br>J / K / L &nbsp; Rival rolls left / auto / right<br>Hold Shift / N &nbsp; Nitro &nbsp; · &nbsp; C &nbsp; Camera<br>F &nbsp; Free steering · V &nbsp; Reverse<br>Esc &nbsp; Pause &nbsp; · &nbsp; R &nbsp; Restart &nbsp; · &nbsp; M &nbsp; Sound</p><p>Controller · Left stick to steer, triggers to drive and brake, A to drift, X for nitro, Y for camera, right stick click for a road spin or air roll, LB / RB to roll, Start to pause. D-pad left / down / right sets rival rolls to left / auto / right.</p><button id=close class=cta>Done</button></div></div>
+<div id=victory hidden><div id=medal><small id=finishTag></small><div id=winner></div></div><div id=finishData></div><button id=skipFinish>Skip ›</button></div>
+<div id=results class=overlay hidden><div class=dialog><div id=summary></div><article><button id=home>Garage</button><button id=again>Retry</button><button id=advance class=cta>Next round</button></article></div></div>
+<div id=hud hidden><div id=crashFx hidden><span>IMPACT</span></div><div id=flipControls role=group aria-label="Your ramp flip" hidden>
+ <div class=flipTitle><strong>Your flip</strong><small id=flipState></small></div>
+ <div class=sides><button id=flipL aria-label="Flip your car left"><span>↶</span> Left <kbd>Q</kbd></button><button id=flipR aria-label="Flip your car right"><span>↷</span> Right <kbd>E</kbd></button></div>
+ <div class=flipModes><button id=flipAuto>Auto</button><button id=flipOff>Off</button></div>
+</div><div id=info></div><progress id=bar max=1></progress><svg id=map viewBox="0 0 120 190"><polygon id=route fill="#0a102944" stroke="#d2eaff" stroke-width="4" stroke-linejoin="round"/><g id=markers></g></svg><div id=tank><div class=tankhead><strong id=power>Nitro</strong><span id=boostHint>Hold Space</span><b id=amount>55%</b></div><div id=gauge><div id=nitro></div></div></div><div id=spinGuide>Hold Space · Nitro &nbsp; / &nbsp; Double-tap · 360°</div><div id=jumpCue hidden></div><div id=surface></div><button id=pause>Ⅱ</button><div id=speed></div><div id=statusPanel><small id=condition></small><progress id=health max=100 value=100></progress><small id=rival></small></div><div id=knockdown hidden><strong>Knockdown</strong><small id=downName></small><span id=downTime></span><i id=downMeter></i></div><div id=contact></div><div id=brakes></div><div id=msg></div><div id=stunt></div>
+<div id=touch><div><button data-k=ArrowLeft>◀</button><button data-k=ArrowRight>▶</button></div><div><button id=cam>C</button><button data-k=KeyV>REV</button><button data-k=ArrowDown>Brake</button><button data-k=KeyH>Drift</button><button id=spinButton>360°</button><button data-k=ArrowUp id=gas>Gas</button><button data-k=KeyN>NITRO</button></div></div></div>
+<div id=network class=overlay hidden>
+ <div class=paddock role=dialog aria-modal=true aria-labelledby=netTitle>
+  <div class=netHead><div><small id=netKicker>APEX VELOCITY &nbsp; / &nbsp; ONLINE</small><h2 id=netTitle>Driver club</h2></div><button id=netClose aria-label="Close multiplayer">✕</button></div>
+  <div id=localInfo hidden><h3>Start the online edition</h3><p>Open <b>Start Multiplayer.command</b> in the ApexVelocity folder on Mac, or run <code>node server/local.mjs</code> in that folder. For remote friends, use a deployed game link.</p><a href="http://127.0.0.1:8787/">Open local server ↗</a></div>
+  <form id=driverAuth hidden>
+   <p>Race with friends and save your credits, garage and championship progress.</p>
+   <label for=driverName>Driver name</label><input id=driverName required autocomplete=username maxlength=22 minlength=3 placeholder="Letters, numbers, _ or -">
+   <label for=driverPass>Password</label><input id=driverPass type=password required autocomplete=current-password minlength=10 maxlength=128 placeholder="10 or more characters">
+   <div class=netActions><button type=submit class=hot>Sign in</button><button id=register type=button>Create account</button></div>
+   <p class=note>New accounts start with your guest garage. Your driver name and photo are visible to room members. Keep your password safe. No email recovery is available.</p>
+  </form>
+  <div id=club hidden>
+   <div class=identity><div id=myPicture></div><div><strong id=myName></strong><small id=saveStatus></small></div><label class=upload for=photo>Edit photo</label><input hidden id=photo type=file accept="image/jpeg,image/png,image/webp"><button id=logout>Sign out</button></div>
+   <div class=clubGrid>
+    <div><small>01 &nbsp; / &nbsp; HOST</small><h3>Set the course</h3><p>Invite up to five friends by code.</p><button id=createRoom class=hot>Create room ›</button></div>
+    <div><small>02 &nbsp; / &nbsp; JOIN</small><h3>Race with friends</h3><input id=roomCode maxlength=8 autocomplete=off placeholder="8-digit code" aria-label="Room code"><button id=joinRoom>Join room ›</button></div>
+   </div>
+  </div>
+  <div id=roomPane hidden>
+   <div class=roomStrip><small id=seatCount></small><button id=copyCode>Copy invite</button><button id=leaveRoom>Leave room</button></div>
+   <div class=roomGrid>
+    <div><div id=driverList></div><label for=roomCar>Your car</label><select id=roomCar></select></div>
+    <div class=courseSetup>
+     <div class=routeCard><svg viewBox="0 0 200 116"><polygon id=roomPath fill="none" stroke="#84f4ff" stroke-width="4" stroke-linejoin="round"/></svg><div><small id=roomKm></small><b id=routeLabel></b></div></div>
+     <label for=roomTrack>Circuit</label><select id=roomTrack></select>
+     <div class=pairs><div><label for=roomSize>Track size</label><select id=roomSize><option>Standard</option><option>Long ×1.5</option><option>Endurance ×2</option></select></div><div><label for=roomLaps>Laps</label><select id=roomLaps><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+     <div><label for=roomWeather>Conditions</label><select id=roomWeather><option>Clear</option><option>Rain</option><option>Sunset</option></select></div><div><label for=roomSeats>Room size</label><select id=roomSeats><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option></select></div></div>
+    </div>
+   </div>
+   <div class=netActions><span id=roomHint></span><button id=readyUp>Ready</button><button id=launchRoom class=hot>Start race ›</button></div>
+  </div>
+  <div id=netMessage role=status></div>
+ </div>
+</div>
+<div id=netRace hidden><div id=netPlaces></div><div id=netNotice></div></div>
+<button id=syncBadge hidden></button>
+
+<div id=loading>Apex Velocity &nbsp; / &nbsp; Preparing cars…</div>
+<script>
+window.addEventListener('error',function(e){
+ const el=document.getElementById('loading')
+ if(el&&!el.hidden)el.textContent='Could not start. Keep all game files together and open index.html in a browser with WebGL 2 enabled. '+(e.message||'')
+},true)
+</script>
+<script src=three.min.js></script><script src=concept.js></script><script src=fleet.js></script><script src=collection.js></script><script src=vehicles.js></script><script src=game.js></script><script src=online.js></script>
+</body></html>
